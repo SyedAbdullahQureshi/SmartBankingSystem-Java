@@ -15,12 +15,14 @@ public class BankService {
 
     public void registerCustomer(String name, String accountNumber, String password) {
         Customer customer = new Customer(name, accountNumber, password);
-        customers.put(accountNumber, customer);
+        if (customers.putIfAbsent(accountNumber, customer) != null) {
+            throw new IllegalArgumentException("Account already exists.");
+        }
     }
 
     public Customer login(String accountNumber, String password) throws AccountNotFoundException {
         Customer customer = customers.get(accountNumber);
-        if (customer == null || !customer.getPassword().equals(password)) {
+        if (customer == null || !customer.validatePassword(password)) {
             throw new AccountNotFoundException("Account not found or password is incorrect.");
         }
         return customer;

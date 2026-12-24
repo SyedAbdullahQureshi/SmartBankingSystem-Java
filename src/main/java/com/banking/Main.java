@@ -32,8 +32,7 @@ public class Main {
                     try {
                         login();
                     } catch (AccountNotFoundException e) {
-                        // TODO Auto-generated catch block
-                        e.printStackTrace();
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 3:
@@ -48,9 +47,15 @@ public class Main {
     private static void register() {
         System.out.print("Enter your name: ");
         String name = scanner.nextLine();
+        System.out.print("Enter your account number: ");
+        String account = scanner.nextLine().trim();
         System.out.print("Enter a password: ");
         String password = scanner.nextLine();
-        bankService.registerCustomer(name, password, password);
+        if (account.isEmpty() || password.length() < 6 || bankService.customerExists(account)) {
+            System.out.println("Choose an unused account number and at least six password characters.");
+            return;
+        }
+        bankService.registerCustomer(name, account, password);
     }
 
     private static void login() throws AccountNotFoundException {
@@ -58,6 +63,7 @@ public class Main {
         String accountNumber = scanner.nextLine();
         System.out.print("Enter your password: ");
         String password = scanner.nextLine();
-        bankService.login(accountNumber, password);
+        bankService.login(accountNumber.trim(), password);
+        System.out.println("Login successful.");
     }
 }

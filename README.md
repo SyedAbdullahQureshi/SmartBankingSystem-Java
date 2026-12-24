@@ -48,3 +48,11 @@ Smart Banking System is a Java project that demonstrates real-world banking oper
 
 ## Author
 Abdullah
+
+## Login and account lifetime
+
+Console and Swing registration call BankService.registerCustomer. The account number
+indexes an in-memory Customer. Each customer stores a random 16-byte salt and a
+256-bit PBKDF2-HMAC-SHA256 verifier (600,000 iterations). Login re-derives the
+verifier and compares it using MessageDigest.isEqual. No network token is issued.
+Closing the process discards accounts. Rebuild from source before running.
