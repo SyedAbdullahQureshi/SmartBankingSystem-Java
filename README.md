@@ -1,50 +1,27 @@
 # Smart Banking System
 
-## Project Description
-Smart Banking System is a Java project that demonstrates real-world banking operations using Object-Oriented Programming concepts. The project now includes both a console workflow and a modern Swing-based GUI workflow.
+Run the same in-memory account service from a console or Swing desktop window.
+This educational simulation accepts fictional accounts. It has no connection
+to a bank or payment network.
 
-## Features
-- User registration and login
-- Account management (savings and current accounts)
-- Deposit and withdrawal operations
-- Balance checking
-- Basic transaction tracking
-- Input validation and exception handling
-- GUI screens for login, registration, and dashboard
+## Verify in a clean build directory
 
-## Technologies Used
-- Java
-- Java Swing (GUI)
-- Object-Oriented Programming principles
+Use a JDK 17 installation and a POSIX shell. Compile from source to avoid
+loading old class files from the repository.
 
-## OOP Concepts Applied
-- Encapsulation
-- Inheritance
-- Polymorphism
-- Abstraction
+```sh
+mkdir -p out
+javac -d out $(find src -name '*.java')
+java -cp out AuthCheck
+java -cp out com.banking.Main
+# Or launch the desktop application
+java -cp out com.banking.gui.BankingGUI
+```
 
-## Project Structure
-- `src/main/java/com/banking/Main.java` (console entry)
-- `src/main/java/com/banking/gui/BankingGUI.java` (GUI entry)
-- `src/main/java/com/banking/models/*`
-- `src/main/java/com/banking/services/*`
-- `src/main/java/com/banking/exceptions/*`
-
-## How to Run
-1. Clone the repository.
-2. Open the project in VS Code/IntelliJ/Eclipse.
-3. Compile:
-   ```bash
-   javac -d target/classes -sourcepath src/main/java src/main/java/com/banking/exceptions/*.java src/main/java/com/banking/interfaces/*.java src/main/java/com/banking/models/*.java src/main/java/com/banking/utils/*.java src/main/java/com/banking/services/*.java src/main/java/com/banking/gui/*.java src/main/java/com/banking/Main.java
-   ```
-4. Run console version:
-   ```bash
-   java -cp target/classes com.banking.Main
-   ```
-5. Run GUI version:
-   ```bash
-   java -cp target/classes com.banking.gui.BankingGUI
-   ```
+[BankService](src/main/java/com/banking/services/BankService.java) owns registration
+and lookup. [Customer](src/main/java/com/banking/models/Customer.java) verifies a
+password. [AuthCheck](src/test/java/AuthCheck.java) exercises duplicate account
+rejection, a failed login and a successful login.
 
 ## Author
 Abdullah
